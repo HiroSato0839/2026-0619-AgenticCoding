@@ -149,6 +149,9 @@ function drop(e) {
     // Render
     render();
 
+    // Create effect
+    createPlaceEffect(e.currentTarget);
+
     // Check if game is won
     if (checkWin()) {
         showCongratulations();
@@ -357,6 +360,71 @@ function showRankingTab(difficulty) {
 
     // Show ranking for this difficulty
     showRankingByDifficulty(difficulty);
+}
+
+// Effect functions
+function createPlaceEffect(element) {
+    // Pulse effect
+    const tower = element.querySelector('.rings-container');
+    if (tower) {
+        const rings = tower.querySelectorAll('.ring');
+        if (rings.length > 0) {
+            const placedRing = rings[rings.length - 1];
+            
+            // Add animation class
+            placedRing.style.animation = 'none';
+            setTimeout(() => {
+                placedRing.style.animation = '';
+                placedRing.classList.add('pulse-effect');
+                
+                // Remove animation class after it finishes
+                setTimeout(() => {
+                    placedRing.classList.remove('pulse-effect');
+                }, 600);
+            }, 10);
+
+            // Create sparkle particles
+            createSparkles(placedRing);
+        }
+    }
+}
+
+function createSparkles(element) {
+    const rect = element.getBoundingClientRect();
+    const centerX = rect.left + rect.width / 2;
+    const centerY = rect.top + rect.height / 2;
+
+    // Create 8 sparkles in a circle
+    for (let i = 0; i < 8; i++) {
+        const angle = (i / 8) * Math.PI * 2;
+        const distance = 40;
+        const x = Math.cos(angle) * distance;
+        const y = Math.sin(angle) * distance;
+
+        createSparkle(centerX, centerY, x, y);
+    }
+}
+
+function createSparkle(startX, startY, tx, ty) {
+    const sparkle = document.createElement('div');
+    sparkle.className = 'sparkle';
+    sparkle.style.left = startX + 'px';
+    sparkle.style.top = startY + 'px';
+    sparkle.style.width = '8px';
+    sparkle.style.height = '8px';
+    sparkle.style.background = 'radial-gradient(circle, #667eea, transparent)';
+    sparkle.style.borderRadius = '50%';
+    sparkle.style.boxShadow = '0 0 6px #667eea';
+    sparkle.style.setProperty('--tx', tx + 'px');
+    sparkle.style.setProperty('--ty', ty + 'px');
+    sparkle.style.animation = 'sparkle 0.6s ease-out forwards';
+
+    document.body.appendChild(sparkle);
+
+    // Remove after animation
+    setTimeout(() => {
+        sparkle.remove();
+    }, 600);
 }
 
 // Start game on load

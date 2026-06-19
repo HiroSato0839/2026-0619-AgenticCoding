@@ -218,6 +218,19 @@ header h1 {
     transform: scale(1.02) rotate(2deg);
 }
 
+.ring.placed {
+    animation: moveDown 0.4s ease-out;
+}
+
+.ring.pulse-effect {
+    animation: pulse 0.6s ease-out;
+}
+
+.sparkle {
+    position: absolute;
+    pointer-events: none;
+}
+
 /* Ring colors for different sizes */
 .ring-size-1 {
     width: 70px;
@@ -316,6 +329,57 @@ header h1 {
     }
     to {
         opacity: 1;
+    }
+}
+
+@keyframes moveDown {
+    0% {
+        transform: translateY(-20px) scale(1.1);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+    }
+}
+
+@keyframes moveUp {
+    0% {
+        transform: translateY(20px) scale(1.1);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+    }
+}
+
+@keyframes pulse {
+    0% {
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15), inset -2px -2px 4px rgba(0, 0, 0, 0.1), 0 0 0 0 rgba(102, 126, 234, 0.7);
+    }
+    100% {
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15), inset -2px -2px 4px rgba(0, 0, 0, 0.1), 0 0 0 20px rgba(102, 126, 234, 0);
+    }
+}
+
+@keyframes bounce {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.15);
+    }
+}
+
+@keyframes sparkle {
+    0% {
+        opacity: 1;
+        transform: translate(0, 0);
+    }
+    100% {
+        opacity: 0;
+        transform: translate(var(--tx), var(--ty));
     }
 }
 
