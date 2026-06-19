@@ -4,7 +4,8 @@ let gameState = {
     moves: 0,
     difficulty: 4,
     draggedRing: null,
-    draggedFromTower: null
+    draggedFromTower: null,
+    hintCount: 0
 };
 
 // Initialize game
@@ -12,6 +13,7 @@ function initGame() {
     // Clear towers
     gameState.towers = [[], [], []];
     gameState.moves = 0;
+    gameState.hintCount = 0;
     gameState.draggedRing = null;
     gameState.draggedFromTower = null;
 
@@ -204,8 +206,38 @@ function changeDifficulty(value) {
 
 // Show hint
 function showHint() {
+    gameState.hintCount++;
     const minMoves = Math.pow(2, gameState.difficulty) - 1;
-    showMessage(`💡 ヒント: 最少移動回数は ${minMoves} 回です。頑張ってね!`);
+
+    // Loop through hints (1-5, then back to 1)
+    const hintLevel = ((gameState.hintCount - 1) % 5) + 1;
+
+    let hint = '';
+
+    if (hintLevel === 1) {
+        // First hint: Basic information
+        hint = `💡 ヒント1: 最少移動回数は ${minMoves} 回です。`;
+    } else if (hintLevel === 2) {
+        // Second hint: Strategy
+        hint = '💡 ヒント2: 小さいリングから順に動かすことが大切です。';
+    } else if (hintLevel === 3) {
+        // Third hint: Detailed strategy
+        hint = '💡 ヒント3: スタートから中間に最小限のリングを移動させて、一番大きいリングをゴールに移動させてください。';
+    } else if (hintLevel === 4) {
+        // Fourth hint: More specific
+        const topRingTower0 = gameState.towers[0].length > 0 ? gameState.towers[0][gameState.towers[0].length - 1] : null;
+        
+        if (topRingTower0) {
+            hint = `💡 ヒント4: 今、スタートの一番上は ${topRingTower0} 番。中間か別のタワーに移動させてみてください。`;
+        } else {
+            hint = `💡 ヒント4: スタートのリングをすべて別のタワーに移動させたら、一番大きいリングをゴールに移動させてください。`;
+        }
+    } else if (hintLevel === 5) {
+        // Fifth hint: Encouragement
+        hint = `💡 ヒント5: 頑張ってください!もう少しです! 🌟`;
+    }
+
+    showMessage(hint);
 }
 
 // Start game on load
