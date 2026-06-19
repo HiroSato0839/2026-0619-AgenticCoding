@@ -5,7 +5,8 @@ let gameState = {
     difficulty: 4,
     draggedRing: null,
     draggedFromTower: null,
-    hintCount: 0
+    hintCount: 0,
+    currentDifficulty: 'normal'
 };
 
 // Initialize game
@@ -19,9 +20,16 @@ function initGame() {
 
     // Set difficulty
     const difficulty = document.getElementById('difficulty').value;
-    if (difficulty === 'easy') gameState.difficulty = 3;
-    else if (difficulty === 'normal') gameState.difficulty = 4;
-    else if (difficulty === 'hard') gameState.difficulty = 5;
+    if (difficulty === 'easy') {
+        gameState.difficulty = 3;
+        gameState.currentDifficulty = 'easy';
+    } else if (difficulty === 'normal') {
+        gameState.difficulty = 4;
+        gameState.currentDifficulty = 'normal';
+    } else if (difficulty === 'hard') {
+        gameState.difficulty = 5;
+        gameState.currentDifficulty = 'hard';
+    }
 
     // Initialize towers with rings
     for (let i = gameState.difficulty; i >= 1; i--) {
@@ -177,14 +185,23 @@ function showCongratulations() {
     const minMoves = Math.pow(2, gameState.difficulty) - 1;
     const congratText = document.getElementById('congratulations-text');
 
+    let message = '';
     if (gameState.moves === minMoves) {
-        congratText.textContent = `完璧です!移動回数: ${gameState.moves}回 🌟`;
+        message = `完璧です!移動回数: ${gameState.moves}回 🌟`;
     } else if (gameState.moves <= minMoves + 5) {
-        congratText.textContent = `すばらしい!移動回数: ${gameState.moves}回 (最小: ${minMoves}回)`;
+        message = `すばらしい!移動回数: ${gameState.moves}回 (最小: ${minMoves}回)`;
     } else {
-        congratText.textContent = `クリア!移動回数: ${gameState.moves}回 (最小: ${minMoves}回)
+        message = `クリア!移動回数: ${gameState.moves}回 (最小: ${minMoves}回)
         もっと少ない回数でクリアできるかな?`;
     }
+
+    congratText.textContent = message;
+
+    // Save score to localStorage
+    saveScore(gameState.currentDifficulty, gameState.moves);
+
+    // Update ranking display
+    showRankingByDifficulty(gameState.currentDifficulty);
 }
 
 // Hide congratulations
@@ -240,7 +257,110 @@ function showHint() {
     showMessage(hint);
 }
 
+// LocalStorage functions for ranking
+function saveScore(difficulty, moves) {
+    // Get existing scores
+    let scores = JSON.parse(localStorage.getItem('hanoi_scores') || '{}');
+    
+    if (!scores[difficulty]) {
+        scores[difficulty] = [];
+    }
+
+    // Add new score
+    const now = new Date();
+    const dateStr = now.toLocaleString('ja-JP');
+    
+    scores[difficulty].push({
+        moves: moves,
+        date: dateStr,
+        timestamp: now.getTime()
+    });
+
+    // Sort by moves (ascending)
+    scores[difficulty].sort((a, b) => a.moves - b.moves);
+
+    // Keep only top 10
+    if (scores[difficulty].length > 10) {
+        scores[difficulty] = scores[difficulty].slice(0, 10);
+    }
+
+    // Save to localStorage
+    localStorage.setItem('hanoi_scores', JSON.stringify(scores));
+}
+
+function getRanking(difficulty) {
+    const scores = JSON.parse(localStorage.getItem('hanoi_scores') || '{}');
+    return scores[difficulty] || [];
+}
+
+function showRankingByDifficulty(difficulty) {
+    // Update active tab
+    document.querySelectorAll('.ranking-tab').forEach(tab => {
+        tab.classList.remove('active');
+    });
+    event.target?.classList.add('active');
+
+    // Get ranking data
+    const ranking = getRanking(difficulty);
+    const rankingList = document.getElementById('ranking-list');
+
+    if (ranking.length === 0) {
+        rankingList.innerHTML = '<div class="ranking-empty">まだ記録がありません。ゲームをクリアしてランキングに登録しましょう!</div>';
+        return;
+    }
+
+    let html = '';
+    ranking.forEach((item, index) => {
+        const rank = index + 1;
+        let rankClass = '';
+        let rankSymbol = rank;
+
+        if (rank === 1) {
+            rankClass = 'gold';
+            rankSymbol = '🥇';
+        } else if (rank === 2) {
+            rankClass = 'silver';
+            rankSymbol = '🥈';
+        } else if (rank === 3) {
+            rankClass = 'bronze';
+            rankSymbol = '🥉';
+        }
+
+        html += `
+            <div class="ranking-item">
+                <div class="ranking-rank ${rankClass}">${rankSymbol}</div>
+                <div class="ranking-info">
+                    <div class="ranking-moves">${item.moves} 回</div>
+                    <div class="ranking-date">${item.date}</div>
+                </div>
+            </div>
+        `;
+    });
+
+    rankingList.innerHTML = html;
+}
+
+function clearRanking() {
+    if (confirm('本当にランキングを削除しますか?')) {
+        localStorage.removeItem('hanoi_scores');
+        showRankingByDifficulty('normal');
+        showMessage('✅ ランキングを削除しました。');
+    }
+}
+
+function showRankingTab(difficulty) {
+    // Update active tab
+    document.querySelectorAll('.ranking-tab').forEach(tab => {
+        tab.classList.remove('active');
+    });
+    event.target.classList.add('active');
+
+    // Show ranking for this difficulty
+    showRankingByDifficulty(difficulty);
+}
+
 // Start game on load
 window.addEventListener('DOMContentLoaded', () => {
     initGame();
+    showRankingByDifficulty('normal');
 });

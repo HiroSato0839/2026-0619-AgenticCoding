@@ -68,7 +68,24 @@
 
         <div id="message" class="message"></div>
 
+        <div class="ranking-section">
+            <h2>🏆 ランキング</h2>
+            <div class="ranking-tabs">
+                <button class="ranking-tab active" onclick="showRankingTab('easy')">かんたん</button>
+                <button class="ranking-tab" onclick="showRankingTab('normal')">ふつう</button>
+                <button class="ranking-tab" onclick="showRankingTab('hard')">むずかしい</button>
+            </div>
+            <div id="ranking-list" class="ranking-list"></div>
+            <button class="btn btn-secondary" onclick="clearRanking()">ランキングをリセット</button>
+        </div>
+
         <div id="congratulations" class="congratulations hidden">
+            <div class="congratulations-content">
+                <h2>🎉 クリアしました!</h2>
+                <p id="congratulations-text"></p>
+                <button class="btn btn-primary" onclick="resetGame()">もう一度あそぶ</button>
+            </div>
+        </div>
             <div class="congratulations-content">
                 <h2>🎉 クリアしました!</h2>
                 <p id="congratulations-text"></p>
