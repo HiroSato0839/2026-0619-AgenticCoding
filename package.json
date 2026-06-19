@@ -1,0 +1,38 @@
+{
+  "name": "react-vite-bootstrap",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "React 19 + Vite 6 + TypeScript bootstrap",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "typecheck": "tsc --noEmit",
+    "lint": "biome lint .",
+    "lint:fix": "biome check --write .",
+    "test": "vitest",
+    "test:coverage": "vitest --coverage",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^1.8.0",
+    "@types/node": "^20.10.6",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@vitejs/plugin-react": "^4.2.1",
+    "@vitest/coverage-v8": "^1.1.0",
+    "@vitest/ui": "^1.1.0",
+    "jsdom": "^23.2.0",
+    "terser": "^5.31.0",
+    "typescript": "^5.3.3",
+    "vite": "^6.0.0",
+    "vitest": "^1.1.0"
+  },
+  "engines": {
+    "node": ">=24.0.0",
+    "npm": ">=10.0.0"
+  }
+}
