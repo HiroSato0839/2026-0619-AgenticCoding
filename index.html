@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ハノイの塔 - 小学生向けゲーム</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🗼 ハノイの塔</h1>
+            <p class="subtitle">すべてのリングを右のタワーに移動させよう!</p>
+        </header>
+
+        <div class="info-section">
+            <div class="info-box">
+                <h2>ルール</h2>
+                <ul>
+                    <li>✅ 1つずつリングを動かします</li>
+                    <li>✅ 大きなリングの上に小さなリングを置きます</li>
+                    <li>✅ 小さなリングの上に大きなリングは置けません</li>
+                </ul>
+            </div>
+            <div class="stats">
+                <div class="stat-item">
+                    <span class="stat-label">難易度:</span>
+                    <select id="difficulty" onchange="changeDifficulty(this.value)">
+                        <option value="easy">かんたん (3個)</option>
+                        <option value="normal" selected>ふつう (4個)</option>
+                        <option value="hard">むずかしい (5個)</option>
+                    </select>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">移動回数:</span>
+                    <span id="moves" class="stat-value">0</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="game-area">
+            <div class="tower" id="tower-0" ondrop="drop(event)" ondragover="allowDrop(event)">
+                <div class="tower-label">スタート</div>
+                <div class="tower-base">
+                    <div id="rings-0" class="rings-container"></div>
+                </div>
+            </div>
+
+            <div class="tower" id="tower-1" ondrop="drop(event)" ondragover="allowDrop(event)">
+                <div class="tower-label">中間</div>
+                <div class="tower-base">
+                    <div id="rings-1" class="rings-container"></div>
+                </div>
+            </div>
+
+            <div class="tower" id="tower-2" ondrop="drop(event)" ondragover="allowDrop(event)">
+                <div class="tower-label">ゴール</div>
+                <div class="tower-base">
+                    <div id="rings-2" class="rings-container"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="button-group">
+            <button class="btn btn-primary" onclick="resetGame()">もう一度あそぶ</button>
+            <button class="btn btn-secondary" onclick="showHint()">ヒントをみる</button>
+        </div>
+
+        <div id="message" class="message"></div>
+
+        <div id="congratulations" class="congratulations hidden">
+            <div class="congratulations-content">
+                <h2>🎉 クリアしました!</h2>
+                <p id="congratulations-text"></p>
+                <button class="btn btn-primary" onclick="resetGame()">もう一度あそぶ</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
